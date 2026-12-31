@@ -1,0 +1,32 @@
+name: Python package
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13"]
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v2
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install the latest version of uv
+      uses: astral-sh/setup-uv@v6
+    - name: mypy
+      run: |
+        uv run mypy --install-types --non-interactive .
+    - name: pytest
+      if: always()
+      run: |
+        uv run pytest --cov=pytest_idempotent --cov-report= --durations=0 --ignore=tests/test_files
+    - name: codecov
+      uses: codecov/codecov-action@v5
