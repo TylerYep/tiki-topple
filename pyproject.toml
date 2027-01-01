@@ -10,17 +10,17 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.15",
 ]
 requires-python = ">=3.13"
 
 [dependency-groups]
 dev = [
-    "mypy",
     "pre-commit",
     "pytest",
     "pytest-cov",
     "ruff",
+    "ty",
     "types-setuptools",
 ]
 
@@ -43,13 +43,6 @@ include-package-data = true
 tiki_topple = [
     "py.typed",
 ]
-
-[tool.mypy]
-strict = true
-warn_unreachable = true
-disallow_any_unimported = true
-extra_checks = true
-enable_error_code = "explicit-override,ignore-without-code"
 
 [tool.ruff]
 target-version = "py313"
@@ -83,3 +76,12 @@ lint.ignore = [
 
 	# tiki-topple-specific ignores
 ]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.analysis]
+return-type-inference = "always"
+strict-generic-narrowing = true
+strict-equality-semantics = true
+respect-type-ignore-comments = true
